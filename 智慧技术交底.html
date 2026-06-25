@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧工地技术交底记录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimSun", sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* 头部样式 */
+        .header {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            letter-spacing: 4px;
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .company-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 13px;
+        }
+
+        /* 主体内容 */
+        .content {
+            padding: 40px;
+        }
+
+        /* 基本信息表格 */
+        .info-section {
+            margin-bottom: 30px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .info-table td {
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .info-table .label {
+            background: #f5f7fa;
+            font-weight: 600;
+            color: #555;
+            width: 120px;
+            white-space: nowrap;
+        }
+
+        .info-table .value {
+            background: #fff;
+        }
+
+        .info-table input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+            background: transparent;
+        }
+
+        /* 章节标题 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1a73e8;
+        }
+
+        .section-title .icon {
+            width: 36px;
+            height: 36px;
+            background: #1a73e8;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .section-title h2 {
+            font-size: 18px;
+            color: #1a73e8;
+        }
+
+        /* 内容区块 */
+        .content-block {
+            background: #f8f9fa;
+            border-left: 4px solid #1a73e8;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .content-block h3 {
+            color: #333;
+            font-size: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .content-block h3::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #1a73e8;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .content-block ul {
+            padding-left: 20px;
+        }
+
+        .content-block li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .content-block p {
+            color: #555;
+        }
+
+        /* 警告/危险框 */
+        .danger-box {
+            background: #fff3f3;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .danger-box h3 {
+            color: #f44336;
+            margin-bottom: 12px;
+        }
+
+        /* 表格样式 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .data-table thead th {
+            background: #1a73e8;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .data-table tbody td {
+            padding: 10px 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .data-table tbody tr:hover {
+            background: #e3f2fd;
+        }
+
+        /* 签字区域 */
+        .signature-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px dashed #ddd;
+        }
+
+        .signature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .signature-box {
+            text-align: center;
+        }
+
+        .signature-box .title {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .signature-box .sign-area {
+            height: 80px;
+            border-bottom: 2px solid #333;
+            margin-bottom: 10px;
+        }
+
+        .signature-box .date {
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #f5f7fa;
+            padding: 20px 40px;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        /* 打印样式 */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .container {
+                box-shadow: none;
+                margin: 0;
+            }
+            
+            .header {
+                background: #1a73e8 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>智慧工地技术交底记录</h1>
+            <div class="subtitle">Intelligent Construction Technology Disclosure Record</div>
+            <div class="company-info">
+                <span>施工单位：__________________</span>
+                <span>编号：JD-2026-____</span>
+            </div>
+        </div>
+
+        <!-- 主体内容 -->
+        <div class="content">
+            <!-- 基本信息 -->
+            <div class="info-section">
+                <table class="info-table">
+                    <tr>
+                        <td class="label">工程名称</td>
+                        <td class="value" colspan="3"><input type="text" placeholder="请输入工程名称"></td>
+                    </tr>
+                    <tr>
+                        <td class="label">交底部位</td>
+                        <td class="value"><input type="text" placeholder="施工部位"></td>
+                        <td class="label">交底日期</td>
+                        <td class="value"><input type="date"></td>
+                    </tr>
+                    <tr>
+                        <td class="label">交底人</td>
+                        <td class="value"><input type="text" placeholder="交底人姓名"></td>
+                        <td class="label">接收人</td>
+                        <td class="value"><input type="text" placeholder="接收人姓名"></td>
+                    </tr>
+                    <tr>
+                        <td class="label">施工班组</td>
+                        <td class="value"><input type="text" placeholder="班组名称"></td>
+                        <td class="label">施工人数</td>
+                        <td class="value"><input type="number" placeholder="人数"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 一、施工内容 -->
+            <div class="section-title">
+                <div class="icon">一</div>
+                <h2>施工内容及技术要求</h2>
+            </div>
+
+            <div class="content-block">
+                <h3>主要施工内容</h3>
+                <ul>
+                    <li>按照施工图纸及设计变更进行施工，确保施工质量符合规范要求</li>
+                    <li>严格执行施工工艺流程，做好各工序的衔接和交接</li>
+                    <li>使用智慧工地系统进行施工过程监控和质量追溯</li>
+                    <li>做好施工记录，及时上传施工影像资料至智慧平台</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3>智慧工地系统应用要求</h3>
+                <ul>
+                    <li><strong>人员管理：</strong>所有施工人员必须佩戴智能安全帽，通过人脸识别系统进出施工现场</li>
+                    <li><strong>设备监控：</strong>大型机械设备安装物联网传感器，实时监控运行状态</li>
+                    <li><strong>环境监测：</strong>通过扬尘、噪声监测设备，确保施工环境达标</li>
+                    <li><strong>视频监控：</strong>关键施工部位安装AI摄像头，实现智能安全预警</li>
+                    <li><strong>BIM应用：</strong>利用BIM模型进行施工模拟和进度管理</li>
+                </ul>
+            </div>
+
+            <!-- 二、质量标准 -->
+            <div class="section-title">
+                <div class="icon">二</div>
+                <h2>质量标准</h2>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>检查项目</th>
+                        <th>质量标准</th>
+                        <th>检查方法</th>
+                        <th>检查频率</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>材料进场</td>
+                        <td>符合设计及规范要求，具备合格证、检测报告</td>
+                        <td>查验资料、抽检</td>
+                        <td>每批次</td>
+                    </tr>
+                    <tr>
+                        <td>施工工艺</td>
+                        <td>严格按照施工方案和操作规程执行</td>
+                        <td>旁站监督、巡视</td>
+                        <td>全过程</td>
+                    </tr>
+                    <tr>
+                        <td>尺寸偏差</td>
+                        <td>符合GB50204等规范允许偏差要求</td>
+                        <td>实测实量</td>
+                        <td>按规范要求</td>
+                    </tr>
+                    <tr>
+                        <td>外观质量</td>
+                        <td>表面平整、线条顺直、无明显缺陷</td>
+                        <td>目测、靠尺检查</td>
+                        <td>每日检查</td>
+                    </tr>
+                    <tr>
+                        <td>资料管理</td>
+                        <td>施工记录完整，影像资料及时上传</td>
+                        <td>系统核查</td>
+                        <td>每日汇总</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 三、安全措施 -->
+            <div class="section-title">
+                <div class="icon">三</div>
+                <h2>安全措施</h2>
+            </div>
+
+            <div class="danger-box">
+                <h3>⚠️ 重要安全提示</h3>
+                <ul>
+                    <li>进入施工现场必须正确佩戴安全帽，系好下颚带</li>
+                    <li>高处作业必须系挂安全带，高挂低用</li>
+                    <li>严禁酒后上岗、疲劳作业</li>
+                    <li>特种作业人员必须持证上岗</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3>智慧安全监控措施</h3>
+                <ul>
+                    <li><strong>电子围栏：</strong>危险区域设置电子围栏，人员靠近自动报警</li>
+                    <li><strong>智能预警：</strong>AI视频分析系统自动识别未戴安全帽等违规行为</li>
+                    <li><strong>人员定位：</strong>通过智能安全帽实时定位，掌握人员分布情况</li>
+                    <li><strong>应急响应：</strong>发生紧急情况时，通过系统一键启动应急预案</li>
+                    <li><strong>教育培训：</strong>利用VR安全体验馆进行安全教育培训</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3>常规安全要求</h3>
+                <ul>
+                    <li>施工前进行安全技术交底，履行签字手续</li>
+                    <li>正确使用个人防护用品，定期检查维护</li>
+                    <li>临时用电严格执行"一机一闸一漏一箱"</li>
+                    <li>动火作业必须办理动火证，配备灭火器材</li>
+                    <li>做好现场文明施工，材料堆放整齐有序</li>
+                </ul>
+            </div>
+
+            <!-- 四、环保要求 -->
+            <div class="section-title">
+                <div class="icon">四</div>
+                <h2>环境保护要求</h2>
+            </div>
+
+            <div class="content-block">
+                <h3>扬尘控制</h3>
+                <ul>
+                    <li>施工现场安装扬尘在线监测设备，PM10浓度超标自动预警</li>
+                    <li>土方作业时开启雾炮机、洒水车进行降尘</li>
+                    <li>裸露土方及时覆盖，物料运输车辆封闭运输</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3>噪声控制</h3>
+                <ul>
+                    <li>噪声监测设备实时监控，确保符合《建筑施工场界环境噪声排放标准》</li>
+                    <li>合理安排施工时间，避免夜间进行高噪声作业</li>
+                    <li>选用低噪声设备，采取隔声降噪措施</li>
+                </ul>
+            </div>
+
+            <!-- 五、注意事项 -->
+            <div class="section-title">
+                <div class="icon">五</div>
+                <h2>其他注意事项</h2>
+            </div>
+
+            <div class="content-block">
+                <ul>
+                    <li>施工过程中发现设计问题及时上报，不得擅自变更</li>
+                    <li>做好成品保护，避免交叉作业造成损坏</li>
+                    <li>每日施工结束后清理现场，做到工完场清</li>
+                    <li>遇到恶劣天气（六级以上大风、暴雨等）停止室外作业</li>
+                    <li>积极配合监理、业主的检查指导，及时整改存在问题</li>
+                </ul>
+            </div>
+
+            <!-- 签字区域 -->
+            <div class="signature-section">
+                <div class="signature-grid">
+                    <div class="signature-box">
+                        <div class="title">交底人签字</div>
+                        <div class="sign-area"></div>
+                        <div class="date">日期：____年____月____日</div>
+                    </div>
+                    <div class="signature-box">
+                        <div class="title">接收人签字</div>
+                        <div class="sign-area"></div>
+                        <div class="date">日期：____年____月____日</div>
+                    </div>
+                    <div class="signature-box">
+                        <div class="title">项目负责人签字</div>
+                        <div class="sign-area"></div>
+                        <div class="date">日期：____年____月____日</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>本技术交底一式三份，交底人、接收人、项目部各存一份</p>
+            <p>© 2026 智慧工地管理系统 | 文档编号：JD-2026-XXXX</p>
+        </div>
+    </div>
+</body>
+</html>
